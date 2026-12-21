@@ -32,6 +32,8 @@ jobs:
           coverage: none
 
       - name: Install dependencies and run tests
+        env:
+          APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         run: |
           composer install --no-interaction --prefer-dist
           php artisan test
