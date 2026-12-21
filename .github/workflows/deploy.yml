@@ -51,4 +51,4 @@ jobs:
       - name: Deploy with Serverless & Bref
         env:
           SERVERLESS_ACCESS_KEY: ${{ secrets.SERVERLESS_ACCESS_KEY }}
-        run: npx serverless deploy --stage dev
+        run: npx serverless@3 deploy --stage dev
