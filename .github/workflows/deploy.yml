@@ -49,4 +49,6 @@ jobs:
           aws-region: ca-central-1
 
       - name: Deploy with Serverless & Bref
+        env:
+          SERVERLESS_ACCESS_KEY: ${{ secrets.SERVERLESS_ACCESS_KEY }}
         run: npx serverless deploy --stage dev
