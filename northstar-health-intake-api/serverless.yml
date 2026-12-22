@@ -7,7 +7,7 @@ service: laravel
 provider:
     name: aws
     # The AWS region in which to deploy (us-east-1 is the default)
-    region: ca-central-1
+    region: us-east-2
     # Environment variables
     environment:
         APP_ENV: ${param:appEnv}
