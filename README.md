@@ -24,6 +24,27 @@ flowchart LR
 
     SCP["AWS Organizations SCP p-7heom97e<br/>(Allows us-east-2; blocks us-east-1,<br/>us-west-2, ca-central-1)"] -.->|Enforces region boundary| CFN
 ```
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Dev as Developer / Codespaces
+    participant GH as GitHub Actions (main)
+    participant AWS as AWS CloudFormation & Lambda (us-east-2)
+    participant Client as API Consumer
+
+    Dev->>GH: Push commit to main
+    GH->>AWS: Run serverless@3 deploy (--stage dev, us-east-2)
+    AWS-->>GH: Stack laravel-dev deployed + API Gateway URL
+
+    Client->>AWS: GET /api/health
+    AWS-->>Client: HTTP 200 (application/json, PHP 8.4)
+
+    Client->>AWS: POST /api/intake/triage ({"urgent": true})
+    AWS-->>Client: HTTP 422 (Laravel validation response)
+
+    Dev->>AWS: npx serverless@3 remove --stage dev --region us-east-2
+    AWS-->>Dev: Stack laravel-dev removed
+```
 Key Project Components
 Application Layer: Laravel (v13.48.0) running on PHP 8.4.29, exposing /api/health and /api/intake/triage (plus the default root route).
 
