@@ -24,6 +24,8 @@ flowchart LR
 
     SCP["AWS Organizations SCP p-7heom97e<br/>(Allows us-east-2; blocks us-east-1,<br/>us-west-2, ca-central-1)"] -.->|Enforces region boundary| CFN
 ```
+Sequence Diagram
+
 ```mermaid
 sequenceDiagram
     autonumber
